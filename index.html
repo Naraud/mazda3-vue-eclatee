@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mazda 3 — Vue éclatée</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--ease:cubic-bezier(.16,.84,.24,1);--dur:5.2s;--hold:.9s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;color:#111}
+.stage{position:fixed;inset:0;display:grid;place-items:center;perspective:1500px;perspective-origin:50% 46%}
+.stage::before{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side at 50% 44%,#f7f7f8 0%,rgba(255,255,255,0) 70%);pointer-events:none}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(17,17,17,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,17,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(closest-side at 50% 50%,#000 20%,transparent 78%);opacity:0;animation:gridIn var(--dur) var(--ease) forwards}
+@keyframes gridIn{from{opacity:0}to{opacity:.55}}
+.car{width:min(1180px,92vw);transform-style:preserve-3d;transform:rotateX(6deg);animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:rotateX(6deg)}to{transform:rotateX(7.5deg)}}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.p{transform-style:preserve-3d;transform-origin:center;animation:var(--a,none) var(--dur) var(--ease) var(--hold) both;will-change:transform}
+@keyframes eCapot{from{transform:translateZ(0) translateY(0)}to{transform:translateZ(20px) translateY(-190px)}}
+@keyframes eCalandre{from{transform:translateZ(0)}to{transform:translateZ(230px) translate(150px,58px)}}
+@keyframes ePhare{from{transform:translateZ(0)}to{transform:translateZ(190px) translate(96px,-72px)}}
+@keyframes ePb{from{transform:translateZ(0)}to{transform:translateZ(150px) translate(18px,-150px)}}
+@keyframes eVitres{from{transform:translateZ(0)}to{transform:translateZ(-150px) translate(-40px,-104px)}}
+@keyframes eRoueAV{from{transform:translateZ(0)}to{transform:translateZ(120px) translate(120px,110px)}}
+@keyframes eRoueAR{from{transform:translateZ(0)}to{transform:translateZ(-120px) translate(-140px,110px)}}
+@keyframes eRetro{from{transform:translateZ(0)}to{transform:translateZ(90px) translate(40px,-40px)}}
+@keyframes eAileron{from{transform:translateZ(0)}to{transform:translateZ(-200px) translate(-170px,-120px)}}
+@keyframes eBas{from{transform:translateZ(0)}to{transform:translateZ(0) translate(0,150px)}}
+@keyframes eMoteur{from{transform:translateZ(0)}to{transform:translateZ(300px) translate(210px,-10px)}}
+@keyframes eSieges{from{transform:translateZ(0)}to{transform:translateZ(-40px) translate(-10px,-230px)}}
+@keyframes eCaisse{from{transform:translateZ(0)}to{transform:translateZ(0) translate(0,40px)}}
+.ground{animation:gShadow var(--dur) var(--ease) var(--hold) both}
+@keyframes gShadow{from{opacity:.16;transform:scale(1)}to{opacity:.05;transform:scale(1.14)}}
+.tag line{stroke:#111;stroke-width:.8;opacity:0;animation:tagIn calc(var(--dur)*.5) var(--ease) calc(var(--hold) + var(--dur)*.45) both}
+.tag text{font-size:11px;letter-spacing:.22em;text-transform:uppercase;fill:#111;opacity:0;animation:tagIn calc(var(--dur)*.5) var(--ease) calc(var(--hold) + var(--dur)*.5) both}
+.tag circle{fill:#111;opacity:0;animation:tagIn calc(var(--dur)*.4) var(--ease) calc(var(--hold) + var(--dur)*.4) both}
+@keyframes tagIn{from{opacity:0}to{opacity:.72}}
+.title{position:fixed;left:clamp(18px,4vw,64px);bottom:clamp(18px,4vh,54px);z-index:5;mix-blend-mode:multiply}
+.title h1{font-size:clamp(38px,7.4vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.86;clip-path:inset(0 100% 0 0);animation:wipe 1.5s var(--ease) 1.1s both}
+.title h1 em{font-style:normal;color:#c1121f}
+.title p{margin-top:14px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#666;opacity:0;animation:fadeUp 1.2s var(--ease) 2.1s both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.meta{position:fixed;right:clamp(18px,4vw,64px);top:clamp(18px,4vh,54px);z-index:5;text-align:right;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8a8a8a;line-height:2;opacity:0;animation:fadeUp 1.2s var(--ease) 2.4s both}
+.ui{position:fixed;right:clamp(18px,4vw,64px);bottom:clamp(18px,4vh,54px);z-index:6;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ui button{font:inherit;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:11px 18px;border:1px solid #111;background:#fff;color:#111;cursor:pointer;transition:.28s var(--ease)}
+.ui button:hover{background:#111;color:#fff}
+.ui input[type=range]{accent-color:#111;width:110px}
+.ui span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#8a8a8a}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="grid"></div>
+<div class="car">
+<svg viewBox="-120 -260 1240 720" role="img" aria-label="Vue éclatée d'une Mazda 3">
+<defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f3"/><stop offset=".45" stop-color="#c9cacb"/><stop offset="1" stop-color="#8e9092"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#dfe6ea" stop-opacity=".92"/><stop offset="1" stop-color="#9aa6ad" stop-opacity=".75"/></linearGradient>
+<radialGradient id="gRim" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#5b5b5e"/><stop offset="1" stop-color="#1b1b1d"/></radialGradient>
+<pattern id="weave" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#161618"/><path d="M0 0h4.5v4.5H0z" fill="#2a2a2d"/><path d="M4.5 4.5H9V9H4.5z" fill="#2a2a2d"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+
+<ellipse class="ground" cx="470" cy="430" rx="360" ry="34" fill="#000" filter="url(#soft)"/>
+
+<!-- Châssis / bas de caisse -->
+<g class="p" style="--a:eBas">
+<path d="M120 300 L150 330 L250 342 L420 350 L640 350 L800 340 L880 318 L900 300 L895 352 L860 372 L700 384 L420 384 L240 372 L140 350 Z" fill="#2a2b2d"/>
+<path d="M150 330 L250 342 L420 350 L640 350 L800 340" fill="none" stroke="#4a4b4e" stroke-width="3"/>
+<rect x="330" y="352" width="240" height="16" rx="8" fill="#3a3b3e"/>
+</g>
+
+<!-- Moteur -->
+<g class="p" style="--a:eMoteur">
+<rect x="600" y="180" width="150" height="96" rx="10" fill="#333437"/>
+<rect x="612" y="164" width="126" height="22" rx="6" fill="#4c4d51"/>
+<circle cx="640" cy="228" r="26" fill="#5a5b5f"/><circle cx="640" cy="228" r="12" fill="#25262a"/>
+<path d="M750 200 q46 6 40 52" fill="none" stroke="#5a5b5f" stroke-width="12" stroke-linecap="round"/>
+<g stroke="#7c7d81" stroke-width="3"><path d="M618 250h114"/><path d="M618 262h114"/></g>
+</g>
+
+<!-- Sièges -->
+<g class="p" style="--a:eSieges">
+<g fill="#2f3033"><path d="M400 250 q-14 -78 26 -84 q26 -4 26 26 l0 58 z"/><path d="M452 250 l74 0 q14 0 14 16 l0 10 q0 10 -14 10 l-74 0 z"/></g>
+<g fill="#43454a"><path d="M330 262 q-12 -66 22 -72 q22 -4 22 24 l0 48 z"/><path d="M374 262 l62 0 q12 0 12 14 l0 8 q0 9 -12 9 l-62 0 z"/></g>
+</g>
+
+<!-- Roues -->
+<g class="p" style="--a:eRoueAR">
+<circle cx="255" cy="352" r="86" fill="#141416"/><circle cx="255" cy="352" r="57" fill="url(#gRim)"/>
+<g stroke="#0f0f11" stroke-width="9" stroke-linecap="round"><path d="M255 352 L255 300"/><path d="M255 352 L304 370"/><path d="M255 352 L286 400"/><path d="M255 352 L224 400"/><path d="M255 352 L206 370"/></g>
+<circle cx="255" cy="352" r="15" fill="#0b0b0d"/><circle cx="255" cy="352" r="57" fill="none" stroke="#6d6e72" stroke-width="1.5"/>
+</g>
+<g class="p" style="--a:eRoueAV">
+<circle cx="742" cy="352" r="86" fill="#141416"/><circle cx="742" cy="352" r="57" fill="url(#gRim)"/>
+<g stroke="#0f0f11" stroke-width="9" stroke-linecap="round"><path d="M742 352 L742 300"/><path d="M742 352 L791 370"/><path d="M742 352 L773 400"/><path d="M742 352 L711 400"/><path d="M742 352 L693 370"/></g>
+<circle cx="742" cy="352" r="15" fill="#0b0b0d"/><circle cx="742" cy="352" r="57" fill="none" stroke="#6d6e72" stroke-width="1.5"/>
+</g>
+
+<!-- Caisse (flancs) -->
+<g class="p" style="--a:eCaisse">
+<path d="M135 352 L135 262 Q140 236 200 230 L880 262 Q900 272 898 300 L895 352 L832 352 A90 90 0 0 0 652 352 L345 352 A90 90 0 0 0 165 352 Z" fill="url(#gBody)"/>
+<path d="M200 262 L880 292" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+<rect x="470" y="268" width="26" height="5" rx="2.5" fill="#6d6e72"/><rect x="380" y="268" width="26" height="5" rx="2.5" fill="#6d6e72"/>
+</g>
+
+<!-- Toit et vitres -->
+<g class="p" style="--a:eVitres">
+<path d="M290 228 L395 140 Q420 128 470 128 L545 132 L602 216 Z" fill="url(#gGlass)" stroke="#8e9092" stroke-width="3"/>
+<path d="M440 132 L440 222" stroke="#8e9092" stroke-width="4"/>
+<path d="M395 140 Q420 128 470 128 L545 132 L552 142 L388 146 Z" fill="url(#gBody)"/>
+</g>
+
+<!-- Capot -->
+<g class="p" style="--a:eCapot">
+<path d="M595 212 L885 258 L885 274 L595 238 Z" fill="url(#gBody)" stroke="#8e9092" stroke-width="1.5"/>
+<path d="M620 222 L860 258" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+</g>
+
+<!-- Calandre -->
+<g class="p" style="--a:eCalandre">
+<rect x="884" y="272" width="16" height="34" rx="4" fill="url(#weave)"/>
+<circle cx="892" cy="289" r="4" fill="#c1121f"/>
+</g>
+
+<!-- Phare -->
+<g class="p" style="--a:ePhare">
+<path d="M846 252 L890 262 L890 274 L850 270 Z" fill="#e9eef1" stroke="#555" stroke-width="2"/>
+<path d="M856 257 L884 264" stroke="#c1121f" stroke-width="2"/>
+</g>
+
+<!-- Pare-chocs avant -->
+<g class="p" style="--a:ePb">
+<path d="M882 308 L908 304 L906 346 L840 352 L840 338 L882 334 Z" fill="#1e1f21"/>
+<rect x="848" y="326" width="36" height="6" rx="3" fill="#4a4b4e"/>
+</g>
+
+<!-- Rétroviseur -->
+<g class="p" style="--a:eRetro">
+<path d="M574 216 q20 -12 34 -4 q4 12 -10 18 q-18 4 -24 -14 z" fill="#1e1f21"/>
+</g>
+
+<!-- Aileron / feu arrière -->
+<g class="p" style="--a:eAileron">
+<path d="M132 238 L200 224 L204 232 L136 250 Z" fill="#1e1f21"/>
+<rect x="130" y="262" width="22" height="12" rx="4" fill="#c1121f"/>
+<rect x="128" y="300" width="22" height="46" rx="6" fill="#2a2b2d"/>
+</g>
+
+<!-- Étiquettes -->
+<g class="tag">
+<circle cx="840" cy="40" r="3"/><line x1="840" y1="40" x2="930" y2="40"/><text x="940" y="44">Capot</text>
+<circle cx="900" cy="215" r="3"/><line x1="900" y1="215" x2="990" y2="215"/><text x="1000" y="219">Moteur 1.6 MZR-CD</text>
+<circle cx="420" cy="-40" r="3"/><line x1="420" y1="-40" x2="420" y2="-120"/><text x="430" y="-124">Sièges</text>
+<circle cx="860" cy="470" r="3" opacity="0"/>
+<circle cx="860" cy="462" r="3"/><line x1="860" y1="462" x2="950" y2="462"/><text x="960" y="466">Roue AV</text>
+</g>
+</svg>
+</div>
+</div>
+
+<div class="title"><h1>Mazda <em>3</em></h1><p>Étude de séparation · 1.6 MZR-CD</p></div>
+<div class="meta">Vue éclatée<br>12 sous-ensembles</div>
+
+<div class="ui">
+<span>Durée</span><input type="range" id="spd" min="2" max="10" step=".5" value="5.2">
+<button id="replay">Rejouer</button>
+</div>
+
+<script>
+(function(){
+  var sel='.p,.ground,.tag line,.tag text,.tag circle,.grid,.title h1,.title p,.meta';
+  function replay(){
+    var els=document.querySelectorAll(sel);
+    els.forEach(function(e){e.style.animation='none'});
+    void document.body.offsetHeight;
+    els.forEach(function(e){e.style.animation=''});
+  }
+  document.getElementById('replay').addEventListener('click',replay);
+  document.getElementById('spd').addEventListener('change',function(e){
+    document.documentElement.style.setProperty('--dur',e.target.value+'s');
+    replay();
+  });
+})();
+</script>
+</body>
+</html>
